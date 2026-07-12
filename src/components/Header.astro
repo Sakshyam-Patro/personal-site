@@ -1,0 +1,20 @@
+---
+// The site-wide nav. Edit the brand name and links here once and it updates
+// on every page, because every page renders through BaseLayout, which renders
+// this component.
+import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Blog' },
+];
+---
+
+<header class="site-header">
+  <a class="brand" href="/">Sakshyam Patro</a>
+  <nav>
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <ThemeToggle />
+  </nav>
+</header>

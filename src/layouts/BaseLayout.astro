@@ -1,0 +1,54 @@
+---
+// Every page wraps its content in this layout. It owns the <head> (title, meta
+// tags, fonts), the shared header, and the footer — so individual pages only
+// have to worry about their own content. Props let each page set its own title
+// and description for SEO / social sharing.
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  // Pages like the home/portfolio set wide=true for a roomier column; blog
+  // posts leave it false so prose stays at a comfortable reading width.
+  wide?: boolean;
+}
+
+const {
+  title,
+  description = 'Personal site of Sakshyam Patro.',
+  wide = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {/* Apply the saved theme before first paint to avoid a light/dark flash.
+        is:inline keeps Astro from bundling/deferring it — it must run now. */}
+    <script is:inline>
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.dataset.theme = saved;
+      }
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class:list={['wrap', { wide }]}>
+      <Header />
+      <main>
+        <slot />
+      </main>
+      <footer class="site-footer">
+        © {new Date().getFullYear()} Sakshyam Patro ·
+        <a href="https://github.com/">GitHub</a> ·
+        <a href="https://x.com/">X</a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+// About page → yoursite.com/about
+// The longer "who I am" page. This is plain content — write it however you
+// like. Headings, links, a photo (drop one in /public and reference it as
+// "/me.jpg"). Replace the placeholders below with your real story.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About · Sakshyam Patro" description="About Sakshyam Patro.">
+  <h1>About</h1>
+
+  <p>
+    {/* TODO: who you are, what you do, what you're working toward. */}
+    I’m Sakshyam — I build data and ML projects and like turning messy
+    real-world systems into things people can actually explore.
+  </p>
+
+  <h2>What I work on</h2>
+  <ul>
+    {/* TODO: swap these for your real focus areas / projects worth linking. */}
+    <li>Data engineering and interactive data web apps</li>
+    <li>Machine learning and forecasting</li>
+    <li>Explorable explanations — making hard ideas tangible</li>
+  </ul>
+
+  <h2>Elsewhere</h2>
+  <ul>
+    <li><a href="https://github.com/">GitHub</a></li>
+    <li><a href="https://x.com/">X / Twitter</a></li>
+    <li><a href="mailto:sakshyampatro1103@gmail.com">Email</a></li>
+  </ul>
+</BaseLayout>

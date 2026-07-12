@@ -1,0 +1,37 @@
+---
+// Individual post template → yoursite.com/blog/<filename>
+// The [...slug] filename is a dynamic route: ONE template renders EVERY post.
+// getStaticPaths() tells Astro which URLs to build (one per Markdown file),
+// and render() turns the post's Markdown body into HTML.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="post-meta">
+      {post.data.pubDate.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })}
+      {post.data.tags.length > 0 && <> · {post.data.tags.join(', ')}</>}
+    </p>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <p style="margin-top:3rem;"><a href="/blog">← All posts</a></p>
+</BaseLayout>

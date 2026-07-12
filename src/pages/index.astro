@@ -1,0 +1,76 @@
+---
+// Home page → yoursite.com/  (Arjun-Virk-style minimal portfolio)
+// Header (name + location + photo + socials) → bio → one unified "Work" feed
+// that merges blog posts AND projects, newest first.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Socials from '../components/Socials.astro';
+import { getCollection } from 'astro:content';
+import { projects, type WorkItem } from '../data/projects';
+
+// 1. Pull blog posts and reshape each into a WorkItem tagged "Writing".
+const postItems: WorkItem[] = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .map((p) => ({
+    title: p.data.title,
+    date: p.data.pubDate.toISOString().slice(0, 10),
+    kind: 'Writing',
+    description: p.data.description,
+    href: `/blog/${p.id}/`,
+  }));
+
+// 2. Merge writing + projects into ONE list, newest first.
+const work = [...postItems, ...projects].sort((a, b) =>
+  b.date.localeCompare(a.date)
+);
+
+const fmt = (iso: string) =>
+  new Date(iso + 'T12:00').toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  });
+---
+
+<BaseLayout title="Sakshyam Patro" wide>
+  <section class="intro">
+    <div class="intro-text">
+      <div class="name-line">
+        <h1>Sakshyam Patro</h1>
+        <span class="loc">Urbana, IL</span>
+      </div>
+      {/* TODO: your bio. Arjun's style is a tight semicolon list of roles with
+          inline links. Write yours — e.g.:
+          Data Engineering @ <a href="...">UIUC</a>; building
+          <a href="...">aadr-explorer</a>; prev. ... */}
+      <p class="bio">
+        Builder and data/ML engineer. I make data-driven web projects and write
+        about what I learn — chaos, forecasting, and the systems I ship.
+      </p>
+      <Socials />
+    </div>
+    <img class="avatar-lg" src="/avatar.svg" alt="Sakshyam Patro" width="88" height="88" />
+  </section>
+
+  <h2 class="section-label">Work</h2>
+  <ul class="work-list">
+    {work.map((item) => (
+      <li class="work-item">
+        {item.thumb ? (
+          <img class="work-thumb" src={item.thumb} alt="" width="56" height="56" />
+        ) : (
+          <span class="work-thumb work-thumb--blank" aria-hidden="true"></span>
+        )}
+        <div class="work-body">
+          <div class="work-head">
+            {item.href ? (
+              <a class="work-title" href={item.href}>{item.title}</a>
+            ) : (
+              <span class="work-title">{item.title}</span>
+            )}
+            <span class="work-meta">{fmt(item.date)} · {item.kind}</span>
+          </div>
+          <p class="work-desc">{item.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

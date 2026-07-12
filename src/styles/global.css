@@ -1,0 +1,361 @@
+/* ---------------------------------------------------------------------------
+   Global styles. One small file on purpose — the whole look of the site lives
+   here, so it's easy to find and tweak. Colors are defined as CSS variables so
+   you can change the entire palette in one place, and dark mode is automatic
+   (it follows the reader's OS setting).
+--------------------------------------------------------------------------- */
+
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --accent: #2563eb;
+  --border: #e5e5e5;
+  --max-width: 680px; /* a comfortable reading measure ~70 chars per line */
+}
+
+/* The dark palette. Defined once, applied in two cases below. */
+:root[data-theme='dark'] {
+  --bg: #16161a;
+  --text: #e8e8e8;
+  --muted: #9a9a9a;
+  --accent: #6ea8fe;
+  --border: #2a2a30;
+}
+
+/* If the visitor hasn't made an explicit choice (no data-theme attribute),
+   follow their operating system's preference. The :not([data-theme]) guard is
+   what lets the manual toggle win over the OS setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #16161a;
+    --text: #e8e8e8;
+    --muted: #9a9a9a;
+    --accent: #6ea8fe;
+    --border: #2a2a30;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  /* Ease the color swap when toggling themes instead of a hard flip. */
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+/* Roomier column for the home/portfolio page. */
+.wrap.wide {
+  max-width: 900px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin-top: 2.2rem;
+}
+
+/* Site header / nav */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 2.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3.5rem;
+}
+.site-header .brand {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+.site-header nav a {
+  margin-left: 1.25rem;
+  color: var(--muted);
+}
+.site-header nav a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+.site-header nav {
+  display: flex;
+  align-items: center;
+}
+
+/* Theme toggle button: a borderless icon button sitting in the nav. It shows a
+   moon in light mode (tap to go dark) and a sun in dark mode (tap to go light).
+   Only one icon is ever visible — CSS picks which based on the active theme. */
+.theme-toggle {
+  margin-left: 1.25rem;
+  background: none;
+  border: none;
+  padding: 0.2rem;
+  cursor: pointer;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+}
+.theme-toggle:hover {
+  color: var(--text);
+}
+.theme-toggle .icon-sun {
+  display: none;
+}
+.theme-toggle .icon-moon {
+  display: inline-flex;
+}
+/* When dark is active (forced, or system-dark with no explicit choice), flip
+   which icon shows. */
+:root[data-theme='dark'] .theme-toggle .icon-sun {
+  display: inline-flex;
+}
+:root[data-theme='dark'] .theme-toggle .icon-moon {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle .icon-sun {
+    display: inline-flex;
+  }
+  :root:not([data-theme]) .theme-toggle .icon-moon {
+    display: none;
+  }
+}
+
+/* Blog index list */
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+.post-list li {
+  margin: 1.6rem 0;
+}
+.post-list a.title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.post-list .meta,
+.post-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Individual post body */
+.prose {
+  font-size: 1.05rem;
+}
+.prose img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+.prose pre {
+  background: var(--border);
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.prose code {
+  font-size: 0.9em;
+}
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.prose th {
+  text-align: left;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  padding: 0.4rem 0.75rem 0.4rem 0;
+}
+.prose td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0.75rem 0.5rem 0;
+}
+
+/* Small interactive box inside a post (e.g. the birth-year checker). */
+.year-check {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.year-check label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.year-check input {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  width: 7.5rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text);
+}
+.year-check input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.year-check p {
+  margin: 0.7rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.year-check p strong {
+  color: var(--accent);
+}
+
+/* --- Home: intro header (Arjun-style) --- */
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+  margin: 2.5rem 0 4rem;
+}
+.intro-text {
+  flex: 1;
+}
+.name-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.name-line h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.loc {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.bio {
+  margin: 1rem 0 1.5rem;
+  color: var(--text);
+  line-height: 1.7;
+}
+.avatar-lg {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.socials {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+}
+.socials a {
+  color: var(--muted);
+  display: inline-flex;
+}
+.socials a:hover {
+  color: var(--text);
+}
+
+/* --- Home: unified Work feed --- */
+.section-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.7rem;
+  margin-top: 4rem;
+  margin-bottom: 0.5rem;
+}
+.work-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.work-item {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.work-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.work-thumb--blank {
+  display: block;
+  background: linear-gradient(135deg, var(--border), var(--bg));
+  border: 1px solid var(--border);
+}
+.work-body {
+  flex: 1;
+  min-width: 0;
+}
+.work-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.work-title {
+  font-weight: 600;
+  color: var(--text);
+}
+.work-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.work-desc {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+footer.site-footer {
+  margin: 4rem 0 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
